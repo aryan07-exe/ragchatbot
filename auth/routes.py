@@ -53,6 +53,8 @@ def login(email: str, password: str, db: Session = Depends(get_db)):
     token = create_token(user.user_id)
 
     return {
+        "name": user.name,
+        "email": user.email,
         "message": "Login successful",
         "token": token,
         "user_id": str(user.user_id)

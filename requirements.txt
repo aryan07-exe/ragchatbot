@@ -7,7 +7,7 @@ python-dotenv
 
 bcrypt
 pyjwt
-
+pypdf
 chromadb
 
 google-generativeai

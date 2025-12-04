@@ -6,6 +6,7 @@ __pycache__/
 .Python
 env/
 venv/
+nvenv/
 ENV/
 env.bak/
 venv.bak/

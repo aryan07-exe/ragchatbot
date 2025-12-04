@@ -29,18 +29,20 @@ def retrieve(state: GraphState):
     )
 
     docs = results["documents"][0] if results["documents"] else []
-    state["context"] = "\n".join(docs)
+    state["context"] = docs
     return state
 
 
 def generate(state: GraphState):
     model = genai.GenerativeModel("gemini-2.5-flash")
 
+    context_text = "\n\n".join(state['context'])
+
     prompt = f"""
     Use ONLY the context below to answer:
 
     CONTEXT:
-    {state['context']}
+    {context_text}
 
     QUESTION:
     {state['question']}
